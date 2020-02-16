@@ -120,8 +120,35 @@ Action Configuration
 |imports | Array of objects | This optional property allows you to add some more imports that might be required for your parameters or return types.  Each object has the following properties: `items` (string array of the names of the items ot import), `useAlias` (set to true to have an alias assigned for you - i.e. `import * as alias from X`), and `path` (relative path to the file).|
 |method | "get", "post", "put", "default" | This is the request method for this action configuration. |
 
-Model Binding Types:
+### Model Binding Types:
 - singleParam - Use this if your POST web methods will consist of a single parameter marked with `FromBody`.  This is the recommended approach and is the method that is officially supported by default in ASP.NET Core MVC ([see documentation](https://docs.microsoft.com/en-us/aspnet/core/mvc/models/model-binding?view=aspnetcore-2.1))
   - Example: `public IActionResult DoSomething([FromBody] DoSomethingModel model)`
 - multiParam - Use this if your POST web methods consist of several parameters that need to be deserialized from JSON.  Apparently this worked before (possibly old ASP.NET), but isn't natively supported by .NET Core.
     - Example: `public ActionResult DoSomething(int a, SomeClass b, bool flag)` 
+
+### Templates
+There are two types of templates for no other reason than they are what I have used in the past.  If you are interested in some other type of template, let me know!  I think sometime in the future it would be cool to give users more flexibility on the template, but that is some ways off.
+
+#### Module Template
+This is likely the recommended template with todays standards and module loading.  For this template, the result files will just be a collection of classes/methods that can be imported into other files.
+
+#### Namespace Template
+This template is probably not the recommended one to use anymore, but I used it in the past so maybe someone might find it useful.  Note: I may, an probably will, remove support for this in a future version!
+
+For this template, all classes/service calls are wrapped in a "namespace".  For example:
+
+```TypeScript
+namespace MyNamespace.Classes {
+  export interface SomeType {
+      // ... things
+  }
+}
+```
+
+```TypeScript
+namespace MyNamespace.WebMethods {
+  export function getStuff(param:string, success, fail): void {
+    // Do stuff
+  }
+}
+```
