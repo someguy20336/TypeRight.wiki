@@ -3,7 +3,7 @@
    - Better script generating performance since it integrates directly with the Visual Studio data model
    - Some helper commands to install the package, generate scripts on demand, and add the config file
    - Down the road, this extension may become more useful... but that is TBD
-3. Add or update the typeRightConfig.json file in the root of your Web Project.  Default recommended configuration is located in the configuration section of the wiki.
+3. Add or update the typeRightConfig.json file in the root of your Web Project.  Default recommended configuration is located in the [configuration](../Configuration) section of the wiki.
 4. Add the `ScriptObject` attribute to any classes or interfaces you want to extract to a TypeScript file
    - If you aren't a fan of polluting your classes with attributes, you can use the assembly attribute `ScriptObjectsAttribute` to provide a list of types to extract.  Example: `[assembly: ScriptObjects(typeof(Class1), typeof(Class2), ...)]`
 5. Add the `ScriptEnum` attribute to any enums you want to extract to a TypeScript file (or use the `ScriptObjects ` attribute)
