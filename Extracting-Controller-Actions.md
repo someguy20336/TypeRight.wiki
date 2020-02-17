@@ -100,7 +100,7 @@ Currently, if you are using ApiControllers, you MUST define the routes via the v
  - Complete the route via the Http Verb attribute on the action
 
 # Parameter binding
-Currently, only `FromBodyAttribute` and `FromQueryAttribute` are supported.  This example action (for the controller above in the Routes section):
+Currently, only `FromBodyAttribute` and `FromQueryAttribute` are supported (FromRoute is implicitly supported, I guess).  This example action (for the controller above in the Routes section):
 
 `public string TestAction([FromQuery] string id, [FromBody] MyModel model)`
 
@@ -108,6 +108,52 @@ Will create a script that looks like this:
 ```TypeScript
 export function TestAction(id: string, model: MyModel): void {
 	fetch(`/api/Test/TestAction?id=${id}`, model);
+}
+
+```
+# Custom Output Path
+To change the path of the output file, add the following attribute to your controller:
+
+```C#
+
+[ScriptOutput("./relative/path/here.ts")]
+public class MyController : ApiController 
+{
+    // Code
+}
+```
+
+The above example will output all the controller actions to "here.ts" at the path relative to the web project root.
+
+# ActionResult<T>
+For ApiControllers, it is common to have a result of `ActionResult<T>`.  This tool will use `T` as the output type in the API call.  If `T` is a type included in your extracted types, it will identify and import it.  For example, this:
+
+```C#
+// Code
+
+[ScriptAction]
+public ActionResult<string> DoThing()
+{
+   return "hey";
+}
+
+[ScriptAction]
+public ActionResult<MyExtractedType> DoThing()
+{
+   // thing
+}
+
+// More Code
+```
+
+will generate this:
+```TypeScript
+export function DoThing(): Promise<string> {
+	// Fetch 
+}
+
+export function DoThing(): Promise<MyExtractedType> {
+	// Fetch 
 }
 
 ```
