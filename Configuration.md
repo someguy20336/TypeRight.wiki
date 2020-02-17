@@ -43,7 +43,7 @@ export function callPost<T>(url: string, data: any): Promise<T> {
 
 		}).catch(reason => {
 			reject();
-		})
+		});
 	});
 }
 
@@ -63,7 +63,7 @@ export function callGet<T>(url: string): Promise<T> {
 
 		}).catch(reason => {
 			reject();
-		})
+		});
 	});
 }
 ```
