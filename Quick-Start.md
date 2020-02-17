@@ -7,7 +7,8 @@
 4. Add the `ScriptObject` attribute to any classes or interfaces you want to extract to a TypeScript file
    - If you aren't a fan of polluting your classes with attributes, you can use the assembly attribute `ScriptObjectsAttribute` to provide a list of types to extract.  Example: `[assembly: ScriptObjects(typeof(Class1), typeof(Class2), ...)]`
 5. Add the `ScriptEnum` attribute to any enums you want to extract to a TypeScript file (or use the `ScriptObjects ` attribute)
-6. Add the `ScriptAction` attribute to any Controller Actions (methods) that you want to extract to TypeScript files
+6. Add the `ScriptAction` attribute to any Controller Actions (methods) that you want to extract to TypeScript files.
+   - Make sure you have some fetch wrappers defined ([Example](https://github.com/someguy20336/TypeRight/wiki/Configuration#recommended-configuration))
 7. Build the project.  The following TypeScript files will now be created
    - One containing all the classes, interfaces, and enums output to the location specified in the **serverObjectsResultFilepath** config option (default "./Scripts/ServerObjects.ts")
    - One for each controller with extracted actions. The output path follows the pattern `<project Root>\Scripts\<Controller Name>\<Controller Name>Actions.ts`
