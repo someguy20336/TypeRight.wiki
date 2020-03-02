@@ -99,10 +99,10 @@ The configuration for these would be:
 | Option   | Type | Description|
 |----------|------|------------|
 |enabled   |boolean | a boolean flag for whether script generation is enabled |
-|templateType|string| The type of template to use.  The options are "namespace" or "module".  More about these templates below, but "module" is recommended |
-|classNamespace|string|When using the namespace template, this is the namespace to use for class/interface types |
-|enumNamespace|string |When using the namespace template, this is the namespace to use for enums|
-|webMethodNamespace | string | When using the namespace template, this is the namespace to use for controller actions (more about that below) |
+|~~templateType~~|string| The type of template to use.  The options are "namespace" or "module".  More about these templates below, but "module" is recommended |
+|~~classNamespace~~|string|When using the namespace template, this is the namespace to use for class/interface types |
+|~~enumNamespace~~|string |When using the namespace template, this is the namespace to use for enums|
+|~~webMethodNamespace~~ | string | When using the namespace template, this is the namespace to use for controller actions (more about that below) |
 |serverObjectsResultFilepath | string | The relative path (from the perspective of the csproj root) to which the classes, interfaces, and enums should be printed out to.  By default, this value is "./Scripts/ServerObjects.ts" |
 | ~~ajaxFunctionName~~ | string | Allows you to define the function that makes Ajax calls.  More later in the Extracting Controller Actions section.  **Note:** This option is being deprecated and may be removed in favor of the `actionConfig` options below.|
 | ~~ajaxFunctionModulePath~~ | string | The module file location for the ajax function defined above.  Used only in the module template.  Similiar to the server object result filepath, it should be relative from the perspective of the csproj root.  **Note:** This option is being deprecated and may be removed in favor of the `actionConfig` options below. |
