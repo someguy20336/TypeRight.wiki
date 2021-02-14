@@ -36,7 +36,7 @@ public class MyDefaultController : Controller
   }
   
   [ScriptAction]
-  public JsonResult GetSomeData(int param1, MyClass someOtherData)
+  public JsonResult GetSomeData(RequestModel request)
   {
     // Do things
     
@@ -46,12 +46,12 @@ public class MyDefaultController : Controller
 
 ```
 
-Assuming `MyClass` and `MySecondClass` have been attributed with `ScriptObject`, the resulting TypeScript will look something like this:
+Assuming `RequestModel` and `MySecondClass` have been attributed with `ScriptObject`, the resulting TypeScript will look something like this:
 
 ```TypeScript
 
-export function GetSomeData(param1: number, someOtherData: MyClass, abort?: AbortSignal): Promise<MySecondClass> {
-      return callPost("/MyDefault/GetSomeData", { param1: param1, someOtherData: someOtherData }, abort);
+export function GetSomeData(request: RequestModel, abort?: AbortSignal): Promise<MySecondClass> {
+      return callPost("/MyDefault/GetSomeData", request, abort);
 }
 
 ```
@@ -100,7 +100,9 @@ Currently, if you are using ApiControllers, you MUST define the routes via the v
  - Complete the route via the Http Verb attribute on the action
 
 # Parameter binding
-Currently, only `FromBodyAttribute` and `FromQueryAttribute` are supported (FromRoute is implicitly supported, I guess).  This example action (for the controller above in the Routes section):
+Currently, only `FromBodyAttribute` and `FromQueryAttribute` are supported (`FromRoute` is implicitly supported when the value shows up in the template).  **For best results, use these attributes**, as the tool doesn't quite fully emulate model binding in ASP.NET Core.
+
+This example action (for the controller above in the Routes section):
 
 `public string TestAction([FromQuery] string id, [FromBody] MyModel model)`
 
