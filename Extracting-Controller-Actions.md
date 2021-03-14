@@ -159,3 +159,50 @@ export function DoThing(): Promise<MyExtractedType> {
 }
 
 ```
+
+# Query Parameters
+
+The query params setting will append some query parameters to every request.  This can be helpful if you have something you need with every request (such as an API version or api token).
+
+Examples:
+
+Just a string
+```json
+{
+   "queryParams": "param1=val&param2=val2"
+}
+```
+
+Will generate this:
+```TypeScript
+export function TestAction(): void {
+	fetch(`/api/Test/TestAction?param1=val1&param2=val2}`);
+}
+
+```
+
+An object:
+```json
+{
+   "queryParams": {
+      "param1": "val1",
+      "param2": "val2"
+   }
+}
+```
+
+Will generate this
+```TypeScript
+export function TestAction(): void {
+	fetch(`/api/Test/TestAction?param1=val1&param2=val2}`);
+}
+
+```
+
+# Api Versioning
+Api Versioning using the standard [Microsoft library](https://github.com/microsoft/aspnet-api-versioning) can be done in one of two ways:
+
+- Using query parameters to add the `api-version` query parameter to every request
+- Url Routing
+  - If the token `{v:apiVersion}` is found in the url (really just the `:apiVersion` constraint), it will be replaced with the last `ApiVersion` attribute
+  - `MapToVersion` is not currently supported
