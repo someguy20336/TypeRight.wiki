@@ -206,3 +206,38 @@ Api Versioning using the standard [Microsoft library](https://github.com/microso
 - Url Routing
   - If the token `{v:apiVersion}` is found in the url (really just the `:apiVersion` constraint), it will be replaced with the last `ApiVersion` attribute
   - `MapToVersion` is not currently supported
+
+# Overriding parameter types
+(Available in v1.2.0)
+
+Given the following action:
+
+```csharp
+
+public string DoThing([FromQuery, ModelBinder(typeof(ConvertToIntBinder))] int val) 
+{
+   // do things
+}
+```
+
+In some cases, a parameter may logically be a `string` or an `int`, but using some ASP.NET Core Model Binding magic, all input is converted to an int.  Previously, the action would generate in typescript as a `number`, but that wouldn't capture the fact that it could be a `string`:
+
+```typescript
+export function DoThing(val: number) { }
+```
+
+To override this type or specify multiple types, use the new `ScriptParamTypesAttribute` on the parameter:
+```csharp
+
+public string DoThing(
+   [FromQuery, ModelBinder(typeof(ConvertToIntBinder)), ScriptParamTypes(typeof(int), typeof(string))] int val
+) 
+{
+   // do things
+}
+```
+
+Will result in:
+```typescript
+export function DoThing(val: number | string) { }
+```
