@@ -1,3 +1,5 @@
+
+# Basics
 Extracting a class or interface is as simple as adding an the `ScriptObject` attribute to the class.  From there, all properties and documentation are automatically extracted to a TypeScript file.  This output file location is configured by the `serverObjectsResultFilepath` configuration option.
 
 As a example, the following C# object:
@@ -102,5 +104,36 @@ export let MyEnum = {
     name: "Three Hundred",
     abbrev: "3 Hundo"
   }
+}
+```
+
+# Property Name Casing
+(Available in v1.2.0)
+
+By default, the casing of property names is not changed.  Using the `propNameCasingConverter` configuration setting, you can change that to use camel casing.
+
+Also, note that `System.Text.Json.Serialization.JsonPropertyName` and `Newtonsoft.Json.Serialization.JsonProperty` will always be respected.
+
+Example:
+```csharp
+public class MyType
+{
+    // System.Text.Json
+    [JsonPropertyName("overrideOne")]
+    public int PropOne {get; set; }
+
+    // Newtonsoft.Json
+    [JsonProperty(PropertyName = "overrideTwo")]
+    public string PropTwo {get; set; }
+
+}
+```
+
+Generates:
+```typescript
+export interface MyType {
+   overrideOne: number;
+
+   overrideTwo: string;
 }
 ```
