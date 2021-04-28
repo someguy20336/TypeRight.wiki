@@ -36,14 +36,44 @@ This is the recommended simplest configuration for ASP.NET Core projects using v
                 path: string
             }
         ],
-	"parameters": array
+        // This defines the parameters to your fetch function
+        // Three built in types are "url", "body", and "requestMethod"
+        // Otherwise, define an object with a { "name": string, "type": string, "optional": boolean }
+	"parameters": [
+             // see comment above
+        ]
     },
 
 
     // This is being deprecated as of v1.3.0
-    // It is used to configure your fetch function for different HTTP request methods
+    // It is used to configure your fetch function for different HTTP request methods, meaning one fetch wrapper per method.
+    // This kind of sucks, hence deprecation
     "actionConfigurations": [
-        // See below
+        {
+            // The name of the method
+	    "fetchFunctionName": string,
+            // relative file path to the typescrtip file with this function
+	    "fetchFilePath": string,
+            // Any extra parameter for the action, appended to the default parameters
+            "parameters": [
+                "name": string,
+                "type": string,
+                "optional: boolean
+            ],
+            // The return type of the fetch function, typically "Promise<$returnType$>"
+	    "returnType": string,
+            // Any additional imports that may be required from the return type or additional parameters
+	    "imports": [
+                {
+                    // The array of items to import.  For example ["MyClass", "myFunction", ... ]
+                    items: string[],
+                    // The relative filepath from the csproj to the file containing these items
+                    path: string
+                }
+            ],
+            // The request method to use ("POST", "GET", "DELETE", etc) or "default"
+	    "method": string
+        },	
     ]
 }
 ```
@@ -98,9 +128,9 @@ export function callGet<T>(url: string): Promise<T> {
 ```
 
 The configuration for these would be:
-```JSON
+```JSONC
 {
-	...
+	// ...
 	"actionConfigurations": [
 		{
 			"fetchFunctionName": "callPost",
