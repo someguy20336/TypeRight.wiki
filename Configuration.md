@@ -6,17 +6,27 @@ It is recommended that you use the schema for the version you are on.  The exten
 
 For example, if you were on version 1.1, your schema url will look like `https://raw.githubusercontent.com/someguy20336/TypeRight/v1.1.0/src/TypeRight.Core/Configuration/typeRightConfig-schema.json`
 
+Starting in version 1.3, your schema url will look like (with the "tool" namespace): `https://raw.githubusercontent.com/someguy20336/TypeRight/tool/v1.3.0/src/TypeRight.Core/Configuration/typeRightConfig-schema.json`
+
 ## Recommended configuration
 This is the recommended simplest configuration for ASP.NET Core projects using version 0.12 or above:
 
-```JSON
+```JSONC
 {
         "$schema": "https://raw.githubusercontent.com/someguy20336/TypeRight/v1.1.0/TypeRight.Core/Configuration/typeRightConfig-schema.json",
 	"enabled": true,
 	"serverObjectsResultFilepath": "**Relative path from csproj to default objects result path**",
 
+	"fetchConfig": {
+		"name": string,
+		"filePath": string,
+		"returnType": string,
+		"imports": array,
+		"parameters": array
+	},
+	// This is being deprecated as of v1.3.0
 	"actionConfigurations": [
-		...	
+		// See below
 	]
 }
 ```
