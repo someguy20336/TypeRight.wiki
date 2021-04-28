@@ -13,21 +13,38 @@ This is the recommended simplest configuration for ASP.NET Core projects using v
 
 ```JSONC
 {
-        "$schema": "https://raw.githubusercontent.com/someguy20336/TypeRight/v1.1.0/TypeRight.Core/Configuration/typeRightConfig-schema.json",
-	"enabled": true,
-	"serverObjectsResultFilepath": "**Relative path from csproj to default objects result path**",
+    // This schema is used for intellisense in visual studio
+    "$schema": "https://raw.githubusercontent.com/someguy20336/TypeRight/tool/v1.3.0/TypeRight.Core/Configuration/typeRightConfig-schema.json",
+    // set to "true" to enable script generation, or false to disable it
+    "enabled": boolean,
+    // The relative path from the csproj to the default objects result path
+    "serverObjectsResultFilepath": string,
+    // Configure a single fetch wrapper function
+    "fetchConfig": {
+        // The name of the function (i.e. "fetchWrapper")
+        "name": string,
+        // The relative filepath from the csproj to the typescript file containing this function.
+        "filePath": string,
+        // The return type of the function. Typically "Promise<$returnType$>"
+        "returnType": string,
+        // This would be used to append any additional imports that otherwise wouldn't automatically be added (i.e. your return type)
+        "imports": [
+            {
+                // The array of items to import.  For example ["MyClass", "myFunction", ... ]
+                items: string[],
+                // The relative filepath from the csproj to the file containing these items
+                path: string
+            }
+        ],
+	"parameters": array
+    },
 
-	"fetchConfig": {
-		"name": string,
-		"filePath": string,
-		"returnType": string,
-		"imports": array,
-		"parameters": array
-	},
-	// This is being deprecated as of v1.3.0
-	"actionConfigurations": [
-		// See below
-	]
+
+    // This is being deprecated as of v1.3.0
+    // It is used to configure your fetch function for different HTTP request methods
+    "actionConfigurations": [
+        // See below
+    ]
 }
 ```
 
