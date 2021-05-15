@@ -6,7 +6,7 @@ It is recommended that you use the schema for the version you are on.  The exten
 
 For example, if you were on version 1.1, your schema url will look like `https://raw.githubusercontent.com/someguy20336/TypeRight/v1.1.0/src/TypeRight.Core/Configuration/typeRightConfig-schema.json`
 
-Starting in version 1.3, your schema url will look like (with the "tool" namespace): `https://raw.githubusercontent.com/someguy20336/TypeRight/tool/v1.3.0/src/TypeRight.Core/Configuration/typeRightConfig-schema.json`
+Starting in version 1.4, your schema url will look like (with the "tool" namespace): `https://raw.githubusercontent.com/someguy20336/TypeRight/tool/v1.4.0/src/TypeRight.Core/Configuration/typeRightConfig-schema.json`
 
 ## Configuration Schema
 Opening this file in Visual Studio will give intellisense, so you can see more explanation there.
@@ -14,7 +14,7 @@ Opening this file in Visual Studio will give intellisense, so you can see more e
 ```JSONC
 {
     // This schema is used for intellisense in visual studio
-    "$schema": "https://raw.githubusercontent.com/someguy20336/TypeRight/tool/v1.3.0/TypeRight.Core/Configuration/typeRightConfig-schema.json",
+    "$schema": "https://raw.githubusercontent.com/someguy20336/TypeRight/tool/v1.4.0/TypeRight.Core/Configuration/typeRightConfig-schema.json",
     // set to "true" to enable script generation, or false to disable it
     "enabled": boolean,
     // The relative path from the csproj to the default objects result path
@@ -23,8 +23,8 @@ Opening this file in Visual Studio will give intellisense, so you can see more e
     "baseUrl": string
     // Query parameters to append to every request
     "queryParams": string or key/value object,
-    // how casing should be handled.  By default, property name casing is NOT changed
-    "propNameCasingConverter": "camel" or "none",
+    // how name casing should be handled for properties and actions.  By default, property name casing is NOT changed
+    "nameCasingConverter": "camel" or "none",
     // Configure a single fetch wrapper function
     "fetchConfig": {
         // The name of the function (i.e. "fetchWrapper")
@@ -92,7 +92,7 @@ Opening this file in Visual Studio will give intellisense, so you can see more e
 |enabled   |boolean | [1.0.0,) | a boolean flag for whether script generation is enabled |
 | baseUrl | string | [1.1.0,) | The base URL for your site.  This is useful only in the case that you are running your site as an IIS sub application.  This URL will be appended to the beginning of every controller action.  For example, if you publish a site under an IIS subfolder of `api`, but don't include `api` at the beginning of every route, this setting will be of use. |
 | queryParams | object or string | [1.1.0,) | Query parameters to add to every request.  [See the controller actions page](https://github.com/someguy20336/TypeRight/wiki/Extracting-Controller-Actions#query-parameters) for example |
-| propNameCasingConverter | `camel` or `none` | [1.2.0,) | Set to `camel` to use camel casing for property names.  Default is `none`, which doesn't change casing at all.  In all cases, `JsonPropertyName` or `JsonProperty` will override the name. |
+| nameCasingConverter | `camel` or `none` | [1.4.0,) | Set to `camel` to use camel casing for property and action names.  Default is `none`, which doesn't change casing at all.  In all cases, `JsonPropertyName` or `JsonProperty` will override the name for a property. |
 |serverObjectsResultFilepath | string |[1.0.0,) | The relative path (from the perspective of the csproj root) to which the classes, interfaces, and enums should be printed out to.  By default, this value is "./Scripts/ServerObjects.ts" |
 |fetchConfig| object | [1.3.0,) | TODO |
 |actionConfigurations| Array of ActionConfiguration | Deprecated in v1.3 | This is an array of "Action Configuration" object (below).  You can add multiple configurations, but you should have (at most) one for each request method (Get, Post) and you should also specify the default |
