@@ -1,7 +1,36 @@
-Since all of the `ScriptObject`s and `ScriptEnum`s will be objects that you are passing back and forth between web service calls, it would make sense to strongly type those web service, too.  Currently, TypeRight only works with MVC actions.  To create a script for MVC Actions, add the `ScriptAction` attribute to the method call.  The output for these types of scripts will be:
+Since all of the `ScriptObject`s and `ScriptEnum`s will be objects that you are passing back and forth between web service calls, it would make sense to strongly type those web service, too.  Currently, TypeRight only works with MVC actions.  To create a script for MVC Actions, add the `ScriptAction` attribute to the method call.  The output for these types of scripts will by default be:
 
-`<project Root>\Scripts\<Controller Name>\<Controller Name>Actions.ts`
 
+## Configuring your fetch function
+
+### Fetch Config
+
+And example fetch config might be:
+
+```json
+"fetchConfig": {
+  "filePath": "./Scripts/CallServiceStuff.ts",
+  "name": "fetchWrapper",
+  "returnType": "Promise<$returnType$>",
+  "parameters": [
+    "requestMethod",
+    "url",
+    "body",
+    {
+  	  "name": "abort",
+  	  "type": "AbortSignal",
+  	  "optional": true
+    }
+  ]
+}
+```
+
+That configuration would be for a function that looks like this:
+```typescript
+export function fetchWrapper<T>(httpMethod: string, url: string, body: any, abortSignal: AbortSignal): Promise<T> { /* ... */ }
+```
+
+### (Deprecated) Action config
 Let's take a look at an example.  First, say I have this configuration for "actionConfig"
 
 ```JSON
@@ -63,12 +92,27 @@ Now here is where the configuration comes into play.
   - The data you get will be a dictionary of keys (parameter names) and values
 - The return type is configurable.  Here, my ```callPost``` method returns a promise object for the result object.
 
-You will notice that the return type of the function will automatically pull the return type of the webservice call in C# code.  It does this by:
-1. Finding the first return statement
-2. If the return statement is the function "Json(...)", it will pull the type from the first parameter
-3. Otherwise, it is whatever the return type of the method is
+## Action Return Types
+You will notice that the return type of the function will automatically pull the return type of the endpoint call in C# code.  It does this by:
+- Finding the first return statement
+- If the return statement is the function "Json(...)", it will pull the type from the first parameter
+- Otherwise, it is whatever the return type of the method is
+  - `ActionResult<T>` will use `T`
+  - `Task<T>` will use `T`.  If `T` is `ActionResult<T2>`, `T2` is used
 
-# Routes
+## Script Output
+By default, your controllers will create scripts following this convention:
+
+`<project Root>\Scripts\<Controller Name>\<Controller Name>Actions.ts`
+
+You can change that with `ScriptOutput`.  The path in `ScriptOutput` is **relative to the controller**.
+
+```csharp
+[ScriptOutput("..\..\Scripts\CustomOutput.ts")]
+public class SomeController { /* ... */ }
+```
+
+## Routes
 The Route attribute is only (currently) supported on the Controller level.  For example, if you specify this route:
 
 ```C#
@@ -99,7 +143,7 @@ Currently, if you are using ApiControllers, you MUST define the routes via the v
  - Define the base route on the controller level
  - Complete the route via the Http Verb attribute on the action
 
-# Parameter binding
+## Parameter binding
 Currently, only `FromBodyAttribute` and `FromQueryAttribute` are supported (`FromRoute` is implicitly supported when the value shows up in the template).  **For best results, use these attributes**, as the tool doesn't quite fully emulate model binding in ASP.NET Core.
 
 This example action (for the controller above in the Routes section):
@@ -113,21 +157,8 @@ export function TestAction(id: string, model: MyModel): void {
 }
 
 ```
-# Custom Output Path
-To change the path of the output file, add the following attribute to your controller:
 
-```C#
-
-[ScriptOutput("./relative/path/here.ts")]
-public class MyController : ApiController 
-{
-    // Code
-}
-```
-
-The above example will output all the controller actions to "here.ts" at the path relative to the web project root.
-
-# ActionResult<T>
+## ActionResult<T>
 For ApiControllers, it is common to have a result of `ActionResult<T>`.  This tool will use `T` as the output type in the API call.  If `T` is a type included in your extracted types, it will identify and import it.  For example, this:
 
 ```C#
@@ -160,7 +191,7 @@ export function DoThing(): Promise<MyExtractedType> {
 
 ```
 
-# Query Parameters
+## Query Parameters
 
 The query params setting will append some query parameters to every request.  This can be helpful if you have something you need with every request (such as an API version or api token).
 
@@ -199,7 +230,7 @@ export function TestAction(): void {
 
 ```
 
-# Api Versioning
+## Api Versioning
 Api Versioning using the standard [Microsoft library](https://github.com/microsoft/aspnet-api-versioning) can be done in one of two ways:
 
 - Using query parameters to add the `api-version` query parameter to every request
@@ -207,7 +238,7 @@ Api Versioning using the standard [Microsoft library](https://github.com/microso
   - If the token `{v:apiVersion}` is found in the url (really just the `:apiVersion` constraint), it will be replaced with the last `ApiVersion` attribute
   - `MapToVersion` is not currently supported
 
-# Overriding parameter types
+## Overriding parameter types
 (Available in v1.2.0)
 
 Given the following action:
@@ -240,4 +271,28 @@ public string DoThing(
 Will result in:
 ```typescript
 export function DoThing(val: number | string) { }
+```
+
+## Action Names
+Two things affect the name of the generated action:
+
+- `nameCasingConverter` will control whether an action is generated in camel case or not by default
+- `ScriptAction` has a named parameter for overriding with a custom name
+
+Example: given that `nameCasingConverter` option is `camel`, the following:
+```csharp
+
+public ActionResult GetThing() { /* ... */ }
+
+[ScriptAction(Name = "OverrideName")]
+public ActionResult GetOtherThing() { /* ... */ }
+
+```
+
+Generates this:
+```typescript
+
+export function getThing() { /* ... */ }
+
+export function overrideName() { /* ... */ }
 ```
