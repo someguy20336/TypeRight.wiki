@@ -110,7 +110,7 @@ export let MyEnum = {
 # Property Name Casing
 (Available in v1.2.0)
 
-By default, the casing of property names is not changed.  Using the `propNameCasingConverter` configuration setting, you can change that to use camel casing.
+By default, the casing of property names is not changed.  Using the `nameCasingConverter` configuration setting, you can change that to use camel casing.
 
 Also, note that `System.Text.Json.Serialization.JsonPropertyName` and `Newtonsoft.Json.Serialization.JsonProperty` will always be respected.
 
