@@ -3,3 +3,4 @@
 * [Configuration](https://github.com/someguy20336/TypeRight/wiki/Configuration)
 * [Extracting Types](https://github.com/someguy20336/TypeRight/wiki/Extracting-Types)
 * [Extracting Controller Actions](https://github.com/someguy20336/TypeRight/wiki/Extracting-Controller-Actions)
+* [Troubleshooting](https://github.com/someguy20336/TypeRight/wiki/Troubleshooting)
