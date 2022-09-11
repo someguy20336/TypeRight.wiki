@@ -27,6 +27,10 @@ Opening this file in Visual Studio will give intellisense, so you can see more e
     // how name casing should be handled for properties and actions.  By default, property name casing is NOT changed.
     // In all cases, `JsonPropertyName` or `JsonProperty` will override the name for a property.
     "nameCasingConverter": "camel" or "none",
+    // How imports should be in the typescript file.  options include
+    //  - extensionless: (default) where the .ts is stripped
+    //  - replaceWithJs: where the .ts is replaced with .js
+    "importModuleNameStyle": string,
     // Configure a single fetch wrapper function
     "fetchConfig": {
         // The name of the function (i.e. "fetchWrapper")
@@ -50,52 +54,6 @@ Opening this file in Visual Studio will give intellisense, so you can see more e
 	"parameters": [
              // see comment above
         ]
-    },
-
-
-    // This is being deprecated as of v1.3.0
-    // It is used to configure your fetch function for different HTTP request methods, meaning one fetch wrapper per method.
-    // This kind of sucks, hence deprecation
-    "actionConfigurations": [
-        {
-            // The name of the method
-	    "fetchFunctionName": string,
-            // relative file path from the csproj root to the typescript file that contains this function
-	    "fetchFilePath": string,
-            // Any extra parameters for the action, appended to the default parameters
-            "parameters": [
-                "name": string,
-                "type": string,
-                "optional: boolean
-            ],
-            // The return type of the fetch function, typically "Promise<$returnType$>"
-	    "returnType": string,
-            // Any additional imports that may be required from the return type or additional parameters
-	    "imports": [
-                {
-                    // The array of items to import.  For example ["MyClass", "myFunction", ... ]
-                    items: string[],
-                    // The relative filepath from the csproj to the file containing these items
-                    path: string
-                }
-            ],
-            // The request method to use ("POST", "GET", "DELETE", etc) or "default"
-	    "method": string
-        },	
-    ]
-}
-```
-
-### Action Configuration (this is being deprecated in v1.3.0)
-
-The action configuration depends on you writing some wrappers around fetch/ajax/etc.  They must start with the "url", followed by a body parameter.  Here are some examples:
-
-```TypeScript
-export function callPost<T>(url: string, data: any): Promise<T> {
-    // ...
-}
-
-export function callGet<T>(url: string): Promise<T> {
-    // ...
+    }
 }
 ```
