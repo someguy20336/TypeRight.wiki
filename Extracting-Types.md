@@ -39,6 +39,43 @@ export interface MyClass {
 }
 ```
 
+Starting in `v4.0.0`, C# types annotated with nullable info will be appropriately marked "nullable" in TypeScript
+
+```C#
+
+/// <summary>
+/// This is my class
+/// </summary>
+[ScriptObject]
+public class MyClass
+{
+  /// <summary>
+  /// Gets the first property
+  /// </summary>
+  public string? PropertyOne { get; }
+  
+  public int? PropertyTwo { get; }
+  
+  public List<string>? PropertyThree { get; }
+}
+```
+
+will be extracted to the following TypeScript object
+
+```TypeScript
+/*
+ * This is my class
+ */
+export interface MyClass {
+  /** Gets the first property */
+  PropertyOne: string | null;
+  
+  PropertyTwo: number | null;
+  
+  PropertyThree: string[] | null;
+}
+```
+
 The other alternative for classes is to use `ScriptObjectsAttribute`.  For this assembly level attribute, you can specify types that are in another project or DLL.  You might use this if you don't want to install the nuget package in your core project or referenced code from another DLL.  Here is how you might use it:
 
 ```C#
